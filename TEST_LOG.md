@@ -86,16 +86,81 @@ Unique produce names are used as stable keys. Empty-list
 handling, prop updates, data immutability, original ordering,
 and responsive styling were verified.
 
+## Phase 5 - FilteredList Component
+
+| ID | Test Description | Expected Result | Status |
+|---|---|---|---|
+| T34 | Verify initial inventory | All 12 items displayed with All selected | PASS |
+| T35 | Select Fruit | Exactly six fruits displayed | PASS |
+| T36 | Select Vegetables | Exactly six vegetables displayed | PASS |
+| T37 | Select All | All 12 items restored | PASS |
+| T38 | Search for app | Apple and Pineapple displayed | PASS |
+| T39 | Test case-insensitive search | Uppercase and mixed-case searches work | PASS |
+| T40 | Test surrounding whitespace | Extra spaces are ignored | PASS |
+| T41 | Search app with Fruit | Apple and Pineapple displayed | PASS |
+| T42 | Search app with Vegetables | No results displayed | PASS |
+| T43 | Search car with Vegetables | Carrot displayed | PASS |
+| T44 | Change selected category | Search input is preserved | PASS |
+| T45 | Clear search input | Selected category is preserved | PASS |
+| T46 | Test invalid searches and punctuation | Empty results handled correctly | PASS |
+| T47 | Verify results count | Count updates with matching items | PASS |
+| T48 | Test keyboard accessibility | Search and dropdown are keyboard accessible | PASS |
+| T49 | Test responsive filtering | No horizontal overflow at 360px | PASS |
+| T50 | Run automated tests | All 34 automated tests pass | PASS |
+| T51 | Inspect browser console | No runtime errors | PASS |
+| T52 | Complete learning hub module | FilteredList module completed | PASS |
+
+### Phase 5 Summary
+
+All 19 Phase 5 checks passed. FilteredList uses React state
+to manage the search input and selected produce category.
+The search is case-insensitive and uses literal substring
+matching. Both search and category conditions must match
+before an item is displayed.
+
+The All option bypasses category filtering without removing
+the search condition. The original produce array remains
+unchanged, and matching records are passed to List through
+props.
+
+### Issues Encountered and Resolved
+
+During integration testing, test code was accidentally placed
+inside App.js. The application component was restored and
+the automated tests were moved to App.test.js.
+
+An outdated inventory summary assertion was also corrected
+to match the new FilteredList results count.
+
+All 34 automated tests passed after these corrections.
+
+### Known Dependency Warnings
+
+The required legacy React Bootstrap library produces
+deprecation warnings for older React lifecycle methods.
+
+These warnings originate from the third-party dependency
+and do not prevent the application from functioning.
+The required dependency version was retained to comply
+with the assignment instructions.
+
 ## Overall Progress
 
 - Phase 1: Project Setup - Completed
 - Phase 2: HelloWorld - Completed
 - Phase 3: Counter - Completed
 - Phase 4: List - Completed
-- Phase 5: FilteredList - Pending
+- Phase 5: FilteredList - Completed
 - Phase 6: Integration and Custom Styling - Pending
 - Phase 7: Final Testing - Pending
 - Phase 8: Learning Hub Challenges - Pending
 - Phase 9: Reflections - Pending
 - Phase 10: GitHub Pages Deployment - Pending
 - Phase 11: Final Submission - Pending
+
+## Current Test Summary
+
+- Total verification checks passed: 52
+- Automated tests passed: 34
+- Automated tests failed: 0
+- Required component files implemented: 5 of 5

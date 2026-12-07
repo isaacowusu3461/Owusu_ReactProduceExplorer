@@ -1,10 +1,10 @@
 import React, { Component } from 'react';
 import HelloWorld from './HelloWorld';
 import Counter from './Counter';
-import List from './List';
+import FilteredList from './FilteredList';
 import './App.css';
 
-// Produce data passed to the List component.
+// Original produce data shared with FilteredList.
 const produce = [
     { name: 'Apple', type: 'Fruit' },
     { name: 'Banana', type: 'Fruit' },
@@ -59,23 +59,13 @@ class App extends Component {
                     <Counter />
                 </section>
 
-                {/* Module 3: Passing data through props */}
+                {/* Modules 3 and 4: Props and combined filtering */}
                 <section className="component-card">
                     <span className="module-label">
-                        Module 3 - Lists and Props
+                        Modules 3 &amp; 4 - Lists, Props and Filtering
                     </span>
 
-                    <h2>Produce Inventory</h2>
-
-                    <p>
-                        Explore the available fruits and vegetables.
-                    </p>
-
-                    <div className="inventory-summary">
-                        Total items: {produce.length}
-                    </div>
-
-                    <List items={produce} />
+                    <FilteredList items={produce} />
                 </section>
             </main>
         );

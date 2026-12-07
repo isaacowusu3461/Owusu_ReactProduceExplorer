@@ -10,13 +10,56 @@ import App from './App';
 import HelloWorld from './HelloWorld';
 import Counter from './Counter';
 import List from './List';
+import FilteredList from './FilteredList';
 
-// Sample data for testing the List component.
+// Sample data for testing List and FilteredList.
 const sampleItems = [
     { name: 'Apple', type: 'Fruit' },
     { name: 'Banana', type: 'Fruit' },
     { name: 'Carrot', type: 'Vegetable' }
 ];
+
+const filterItems = [
+    { name: 'Apple', type: 'Fruit' },
+    { name: 'Banana', type: 'Fruit' },
+    { name: 'Pineapple', type: 'Fruit' },
+    { name: 'Carrot', type: 'Vegetable' },
+    { name: 'Broccoli', type: 'Vegetable' },
+    { name: 'Cabbage', type: 'Vegetable' }
+];
+
+// Return the names currently displayed in the produce list.
+const getDisplayedNames = () => {
+    return screen
+        .queryAllByRole('listitem')
+        .filter(row => row.classList.contains('produce-item'))
+        .map(row =>
+            row.querySelector('.produce-name').textContent
+        );
+};
+
+// Change the search input.
+const searchFor = value => {
+    fireEvent.change(
+        screen.getByLabelText('Search produce'),
+        {
+            target: { value }
+        }
+    );
+};
+
+// Open the Bootstrap dropdown and select a category.
+const selectType = type => {
+    fireEvent.click(
+        screen.getByLabelText('Produce type')
+    );
+
+    const menu = screen.getByRole('menu');
+
+    fireEvent.click(
+        within(menu).getByText(type)
+    );
+};
 
 // HelloWorld and application tests
 
@@ -146,13 +189,8 @@ test('separate Counter components maintain independent state', () => {
 
     fireEvent.click(buttons[0]);
 
-    expect(
-        screen.getByText('6')
-    ).toBeTruthy();
-
-    expect(
-        screen.getByText('5')
-    ).toBeTruthy();
+    expect(screen.getByText('6')).toBeTruthy();
+    expect(screen.getByText('5')).toBeTruthy();
 });
 
 // List component tests
@@ -173,11 +211,12 @@ test('renders all 12 produce items in the application', () => {
     render(<App />);
 
     expect(
-        screen.getAllByRole('listitem').length
+        getDisplayedNames().length
     ).toBe(12);
 
+    // Check the updated inventory summary from FilteredList.
     expect(
-        screen.getByText('Total items: 12')
+        screen.getByText('Showing 12 of 12 items')
     ).toBeTruthy();
 });
 
@@ -210,13 +249,7 @@ test('List displays the correct produce categories', () => {
 test('List preserves the original item order', () => {
     render(<List items={sampleItems} />);
 
-    const names = screen
-        .getAllByRole('listitem')
-        .map(row =>
-            row.querySelector('.produce-name').textContent
-        );
-
-    expect(names).toEqual([
+    expect(getDisplayedNames()).toEqual([
         'Apple',
         'Banana',
         'Carrot'
@@ -231,7 +264,7 @@ test('List displays a message for an empty array', () => {
     ).toBe('No produce items found.');
 
     expect(
-        screen.queryAllByRole('listitem').length
+        getDisplayedNames().length
     ).toBe(0);
 });
 
@@ -252,7 +285,7 @@ test('List updates when it receives new props', () => {
     expect(screen.queryByText('Apple')).toBeNull();
 
     expect(
-        screen.getAllByRole('listitem').length
+        getDisplayedNames().length
     ).toBe(1);
 });
 
@@ -276,6 +309,226 @@ test('List does not modify the original items array', () => {
     ]);
 
     expect(
-        screen.getAllByRole('listitem').length
+        getDisplayedNames().length
     ).toBe(2);
+});
+
+// FilteredList component tests
+
+test('FilteredList initially displays all items', () => {
+    render(<FilteredList items={filterItems} />);
+
+    expect(getDisplayedNames()).toEqual([
+        'Apple',
+        'Banana',
+        'Pineapple',
+        'Carrot',
+        'Broccoli',
+        'Cabbage'
+    ]);
+
+    expect(
+        screen.getByText('Showing 6 of 6 items')
+    ).toBeTruthy();
+});
+
+test('search matches produce names by substring', () => {
+    render(<FilteredList items={filterItems} />);
+
+    searchFor('app');
+
+    expect(getDisplayedNames()).toEqual([
+        'Apple',
+        'Pineapple'
+    ]);
+});
+
+test('search is case insensitive', () => {
+    render(<FilteredList items={filterItems} />);
+
+    searchFor('APP');
+
+    expect(getDisplayedNames()).toEqual([
+        'Apple',
+        'Pineapple'
+    ]);
+});
+
+test('search ignores surrounding whitespace', () => {
+    render(<FilteredList items={filterItems} />);
+
+    searchFor('  app  ');
+
+    expect(getDisplayedNames()).toEqual([
+        'Apple',
+        'Pineapple'
+    ]);
+});
+
+test('Fruit dropdown displays only fruits', () => {
+    render(<FilteredList items={filterItems} />);
+
+    selectType('Fruit');
+
+    expect(getDisplayedNames()).toEqual([
+        'Apple',
+        'Banana',
+        'Pineapple'
+    ]);
+});
+
+test('Vegetables dropdown displays only vegetables', () => {
+    render(<FilteredList items={filterItems} />);
+
+    selectType('Vegetables');
+
+    expect(getDisplayedNames()).toEqual([
+        'Carrot',
+        'Broccoli',
+        'Cabbage'
+    ]);
+});
+
+test('All dropdown restores every item', () => {
+    render(<FilteredList items={filterItems} />);
+
+    selectType('Fruit');
+    selectType('All');
+
+    expect(getDisplayedNames()).toEqual([
+        'Apple',
+        'Banana',
+        'Pineapple',
+        'Carrot',
+        'Broccoli',
+        'Cabbage'
+    ]);
+});
+
+test('combined search and Fruit filter returns matching fruits', () => {
+    render(<FilteredList items={filterItems} />);
+
+    searchFor('app');
+    selectType('Fruit');
+
+    expect(getDisplayedNames()).toEqual([
+        'Apple',
+        'Pineapple'
+    ]);
+});
+
+test('combined filters require both conditions to match', () => {
+    render(<FilteredList items={filterItems} />);
+
+    searchFor('app');
+    selectType('Vegetables');
+
+    expect(
+        getDisplayedNames()
+    ).toEqual([]);
+
+    expect(
+        screen.getByText('No produce items found.')
+    ).toBeTruthy();
+});
+
+test('combined search and Vegetable filter returns matching vegetables', () => {
+    render(<FilteredList items={filterItems} />);
+
+    searchFor('car');
+    selectType('Vegetables');
+
+    expect(getDisplayedNames()).toEqual([
+        'Carrot'
+    ]);
+});
+
+test('All bypasses category filtering but preserves search', () => {
+    render(<FilteredList items={filterItems} />);
+
+    searchFor('app');
+    selectType('Vegetables');
+    selectType('All');
+
+    expect(getDisplayedNames()).toEqual([
+        'Apple',
+        'Pineapple'
+    ]);
+
+    expect(
+        screen.getByLabelText('Search produce').value
+    ).toBe('app');
+});
+
+test('clearing search preserves the selected category', () => {
+    render(<FilteredList items={filterItems} />);
+
+    selectType('Vegetables');
+    searchFor('car');
+    searchFor('');
+
+    expect(getDisplayedNames()).toEqual([
+        'Carrot',
+        'Broccoli',
+        'Cabbage'
+    ]);
+});
+
+test('impossible searches display the empty results message', () => {
+    render(<FilteredList items={filterItems} />);
+
+    searchFor('xyz123');
+
+    expect(
+        getDisplayedNames()
+    ).toEqual([]);
+
+    expect(
+        screen.getByText('Showing 0 of 6 items')
+    ).toBeTruthy();
+
+    expect(
+        screen.getByRole('status').textContent
+    ).toBe('No produce items found.');
+});
+
+test('punctuation is treated as literal search text', () => {
+    render(<FilteredList items={filterItems} />);
+
+    searchFor('[');
+
+    expect(
+        getDisplayedNames()
+    ).toEqual([]);
+
+    expect(
+        screen.getByText('No produce items found.')
+    ).toBeTruthy();
+});
+
+test('filtering does not modify the original produce array', () => {
+    const items = Object.freeze(
+        filterItems.map(item =>
+            Object.freeze({ ...item })
+        )
+    );
+
+    render(<FilteredList items={items} />);
+
+    searchFor('app');
+    selectType('Fruit');
+
+    searchFor('');
+    selectType('All');
+
+    expect(items).toEqual(filterItems);
+
+    expect(getDisplayedNames()).toEqual([
+        'Apple',
+        'Banana',
+        'Pineapple',
+        'Carrot',
+        'Broccoli',
+        'Cabbage'
+    ]);
 });

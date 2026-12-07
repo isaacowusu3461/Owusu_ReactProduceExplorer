@@ -152,6 +152,115 @@ body {
     background-color: #123820;
 }
 
+/* Search and category filter controls */
+.filter-controls {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 180px;
+    gap: 16px;
+    align-items: end;
+    margin-top: 24px;
+    padding: 20px;
+    background-color: var(--page-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+}
+
+.search-group,
+.type-group {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.filter-controls label {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: var(--text-color);
+}
+
+.search-input {
+    width: 100%;
+    min-width: 0;
+    height: 44px;
+    padding: 10px 12px;
+    border: 1px solid #9aada0;
+    border-radius: 8px;
+    background-color: #ffffff;
+    color: var(--text-color);
+    font-size: 16px;
+}
+
+.search-input::placeholder {
+    color: #64776b;
+}
+
+.search-input:focus {
+    border-color: var(--primary);
+    outline: 2px solid #527d5f;
+    outline-offset: 2px;
+}
+
+/* Override the default Bootstrap dropdown styles. */
+.type-group .btn-group {
+    display: block;
+    width: 100%;
+}
+
+.type-group .filter-dropdown {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    min-height: 44px;
+    padding: 10px 14px;
+    background-color: #ffffff;
+    border: 1px solid #9aada0;
+    border-radius: 8px;
+    color: var(--text-color);
+    font-size: 16px;
+    text-align: left;
+}
+
+.type-group .filter-dropdown:hover {
+    background-color: #e7f0e9;
+    border-color: var(--primary);
+}
+
+.type-group .filter-dropdown:focus {
+    outline: 2px solid #527d5f;
+    outline-offset: 2px;
+}
+
+.type-group .dropdown-menu {
+    width: 100%;
+    min-width: 0;
+    padding: 6px;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
+}
+
+.type-group .dropdown-menu > li > a {
+    padding: 10px 12px;
+    border-radius: 5px;
+    color: var(--text-color);
+}
+
+.type-group .dropdown-menu > li > a:hover,
+.type-group .dropdown-menu > li > a:focus {
+    background-color: #e7f0e9;
+    color: var(--primary);
+}
+
+.type-group .dropdown-menu > .active > a,
+.type-group .dropdown-menu > .active > a:hover,
+.type-group .dropdown-menu > .active > a:focus {
+    background-color: var(--primary);
+    color: #ffffff;
+}
+
 /* Produce inventory summary */
 .inventory-summary {
     margin-top: 20px;
@@ -254,6 +363,11 @@ body {
 
     .primary-button {
         width: 100%;
+    }
+
+    .filter-controls {
+        grid-template-columns: minmax(0, 1fr);
+        padding: 14px;
     }
 
     .produce-list {
