@@ -2,6 +2,7 @@
     --page-bg: #f4f7f4;
     --card-bg: #ffffff;
     --primary: #245c38;
+    --primary-hover: #19462a;
     --text-color: #24352b;
     --muted-color: #52665a;
     --border-color: #dce6de;
@@ -72,6 +73,13 @@ body {
     margin: 16px 0;
 }
 
+.component-card h2 {
+    color: var(--primary);
+    font-size: 26px;
+    font-weight: 700;
+    margin: 16px 0;
+}
+
 .component-card p {
     color: var(--muted-color);
     font-size: 16px;
@@ -87,6 +95,61 @@ body {
     border-radius: 6px;
     font-size: 12px;
     font-weight: 600;
+}
+
+/* Counter display */
+.counter-display {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background-color: #f4f7f4;
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 24px;
+    margin: 20px 0;
+    min-height: 140px;
+}
+
+.counter-label {
+    color: var(--muted-color);
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.counter-value {
+    color: var(--primary);
+    font-size: 48px;
+    font-weight: 700;
+    line-height: 1.4;
+    font-variant-numeric: tabular-nums;
+    overflow-wrap: anywhere;
+}
+
+/* Shared button styling */
+.primary-button {
+    background-color: var(--primary);
+    color: #ffffff;
+    border: none;
+    border-radius: 8px;
+    padding: 12px 24px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.primary-button:hover {
+    background-color: var(--primary-hover);
+}
+
+.primary-button:focus {
+    outline: 3px solid #527d5f;
+    outline-offset: 4px;
+}
+
+.primary-button:active {
+    background-color: #123820;
 }
 
 /* Keep the layout readable on smaller screens. */
@@ -110,5 +173,17 @@ body {
 
     .component-card h1 {
         font-size: 26px;
+    }
+
+    .component-card h2 {
+        font-size: 22px;
+    }
+
+    .counter-value {
+        font-size: 40px;
+    }
+
+    .primary-button {
+        width: 100%;
     }
 }

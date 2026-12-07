@@ -1,5 +1,6 @@
 import React, { Component } from 'react';
 import HelloWorld from './HelloWorld';
+import Counter from './Counter';
 import './App.css';
 
 class App extends Component {
@@ -19,7 +20,7 @@ class App extends Component {
                     </p>
                 </header>
 
-                {/* Display the reusable HelloWorld component. */}
+                {/* Module 1: Reusable JSX component */}
                 <section className="component-card">
                     <span className="module-label">
                         Module 1 - JSX Basics
@@ -30,6 +31,15 @@ class App extends Component {
                     <p>
                         My first reusable React class component.
                     </p>
+                </section>
+
+                {/* Module 2: State and event handling */}
+                <section className="component-card">
+                    <span className="module-label">
+                        Module 2 - State and Events
+                    </span>
+
+                    <Counter />
                 </section>
             </main>
         );

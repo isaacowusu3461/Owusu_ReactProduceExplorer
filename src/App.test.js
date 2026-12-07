@@ -1,7 +1,15 @@
 import React from 'react';
-import { render, screen } from '@testing-library/react';
+import {
+    render,
+    screen,
+    fireEvent
+} from '@testing-library/react';
+
 import App from './App';
 import HelloWorld from './HelloWorld';
+import Counter from './Counter';
+
+// HelloWorld and application tests
 
 test('renders the application title', () => {
     render(<App />);
@@ -49,4 +57,91 @@ test('HelloWorld can be reused multiple times', () => {
     expect(
         screen.getAllByText('Hello World!').length
     ).toBe(2);
+});
+
+// Counter component tests
+
+test('renders Counter inside the main application', () => {
+    render(<App />);
+
+    expect(
+        screen.getByText('Interactive Counter')
+    ).toBeTruthy();
+});
+
+test('counter starts at 5', () => {
+    render(<Counter />);
+
+    expect(
+        screen.getByText('5')
+    ).toBeTruthy();
+});
+
+test('counter increments by one after a click', () => {
+    render(<Counter />);
+
+    const button = screen.getByRole('button', {
+        name: 'Increment'
+    });
+
+    fireEvent.click(button);
+
+    expect(
+        screen.getByText('6')
+    ).toBeTruthy();
+});
+
+test('counter reaches 8 after three clicks', () => {
+    render(<Counter />);
+
+    const button = screen.getByRole('button', {
+        name: 'Increment'
+    });
+
+    fireEvent.click(button);
+    fireEvent.click(button);
+    fireEvent.click(button);
+
+    expect(
+        screen.getByText('8')
+    ).toBeTruthy();
+});
+
+test('counter handles repeated increments correctly', () => {
+    render(<Counter />);
+
+    const button = screen.getByRole('button', {
+        name: 'Increment'
+    });
+
+    for (let i = 0; i < 20; i++) {
+        fireEvent.click(button);
+    }
+
+    expect(
+        screen.getByText('25')
+    ).toBeTruthy();
+});
+
+test('separate Counter components maintain independent state', () => {
+    render(
+        <div>
+            <Counter />
+            <Counter />
+        </div>
+    );
+
+    const buttons = screen.getAllByRole('button', {
+        name: 'Increment'
+    });
+
+    fireEvent.click(buttons[0]);
+
+    expect(
+        screen.getByText('6')
+    ).toBeTruthy();
+
+    expect(
+        screen.getByText('5')
+    ).toBeTruthy();
 });
