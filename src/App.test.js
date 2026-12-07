@@ -1,6 +1,7 @@
 import React from 'react';
 import { render, screen } from '@testing-library/react';
 import App from './App';
+import HelloWorld from './HelloWorld';
 
 test('renders the application title', () => {
     render(<App />);
@@ -18,10 +19,34 @@ test('renders the coursework title', () => {
     ).toBeTruthy();
 });
 
-test('renders the setup confirmation message', () => {
+test('renders HelloWorld inside the main application', () => {
     render(<App />);
 
     expect(
-        screen.getByText('React is running successfully.')
+        screen.getByText('Hello World!')
     ).toBeTruthy();
+});
+
+test('renders HelloWorld independently', () => {
+    render(<HelloWorld />);
+
+    expect(
+        screen.getByRole('heading', {
+            name: 'Hello World!',
+            level: 1
+        })
+    ).toBeTruthy();
+});
+
+test('HelloWorld can be reused multiple times', () => {
+    render(
+        <div>
+            <HelloWorld />
+            <HelloWorld />
+        </div>
+    );
+
+    expect(
+        screen.getAllByText('Hello World!').length
+    ).toBe(2);
 });

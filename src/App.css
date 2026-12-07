@@ -1,3 +1,14 @@
+:root {
+    --page-bg: #f4f7f4;
+    --card-bg: #ffffff;
+    --primary: #245c38;
+    --text-color: #24352b;
+    --muted-color: #52665a;
+    --border-color: #dce6de;
+    --card-radius: 14px;
+    --space-md: 24px;
+}
+
 * {
     box-sizing: border-box;
 }
@@ -5,21 +16,99 @@
 body {
     margin: 0;
     font-family: Arial, Helvetica, sans-serif;
-    background-color: #f4f7f4;
-    color: #24352b;
+    background-color: var(--page-bg);
+    color: var(--text-color);
 }
 
 .App {
     max-width: 1000px;
     margin: 40px auto;
-    padding: 24px;
+    padding: var(--space-md);
 }
 
-.App h1 {
-    color: #245c38;
+/* Main application header */
+.app-header {
+    background-color: var(--primary);
+    color: #ffffff;
+    padding: 32px;
+    border-radius: var(--card-radius);
+    margin-bottom: 24px;
 }
 
-.App p {
+.app-header h1 {
+    color: #ffffff;
+    font-size: 36px;
+    font-weight: 700;
+    margin: 12px 0;
+}
+
+.app-header p {
     font-size: 16px;
     line-height: 1.6;
+    margin-bottom: 0;
+}
+
+.course-label {
+    font-size: 13px !important;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+/* Shared styling for the React components */
+.component-card {
+    background-color: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: var(--card-radius);
+    padding: var(--space-md);
+    margin-bottom: 24px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+}
+
+.component-card h1 {
+    color: var(--primary);
+    font-size: 30px;
+    font-weight: 700;
+    margin: 16px 0;
+}
+
+.component-card p {
+    color: var(--muted-color);
+    font-size: 16px;
+    line-height: 1.6;
+    margin-bottom: 0;
+}
+
+.module-label {
+    display: inline-block;
+    background-color: #e7f0e9;
+    color: var(--primary);
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+/* Keep the layout readable on smaller screens. */
+@media (max-width: 600px) {
+    .App {
+        margin: 12px auto;
+        padding: 16px;
+    }
+
+    .app-header {
+        padding: 24px;
+    }
+
+    .app-header h1 {
+        font-size: 28px;
+    }
+
+    .component-card {
+        padding: 20px;
+    }
+
+    .component-card h1 {
+        font-size: 26px;
+    }
 }
