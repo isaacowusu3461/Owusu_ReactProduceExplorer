@@ -152,6 +152,75 @@ body {
     background-color: #123820;
 }
 
+/* Produce inventory summary */
+.inventory-summary {
+    margin-top: 20px;
+    margin-bottom: 12px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--muted-color);
+}
+
+/* Produce list layout */
+.produce-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    padding: 0;
+    margin: 0;
+    list-style: none;
+}
+
+.produce-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    background-color: var(--page-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    padding: 16px;
+    min-width: 0;
+}
+
+.produce-name {
+    font-size: 16px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+    min-width: 0;
+}
+
+.produce-type {
+    flex-shrink: 0;
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+/* Different category styles for fruits and vegetables */
+.produce-type.fruit {
+    background-color: #fce8d5;
+    color: #85431a;
+}
+
+.produce-type.vegetable {
+    background-color: #dceee0;
+    color: #245c38;
+}
+
+/* Message displayed when the list is empty */
+.component-card .empty-message,
+.empty-message {
+    padding: 24px;
+    margin-top: 12px;
+    text-align: center;
+    color: var(--muted-color);
+    background-color: var(--page-bg);
+    border: 1px dashed var(--border-color);
+    border-radius: 10px;
+}
+
 /* Keep the layout readable on smaller screens. */
 @media (max-width: 600px) {
     .App {
@@ -185,5 +254,13 @@ body {
 
     .primary-button {
         width: 100%;
+    }
+
+    .produce-list {
+        grid-template-columns: 1fr;
+    }
+
+    .produce-item {
+        padding: 12px;
     }
 }
