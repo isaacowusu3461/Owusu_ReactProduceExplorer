@@ -5,6 +5,14 @@ Course: CSC 6370 - Web Programming
 Assignment: CW-06 JavaScript - React
 Date: December 7, 2026
 
+## Project Links
+
+GitHub Repository:
+https://github.com/isaacowusu3461/Owusu_ReactProduceExplorer
+
+Live Application:
+https://isaacowusu3461.github.io/Owusu_ReactProduceExplorer/
+
 ## Phase 1 - Project Setup
 
 | ID | Test Description | Expected Result | Status |
@@ -249,6 +257,125 @@ FilteredList, and List.
 All five component modules and all five interactive
 challenges have now been completed.
 
+## Phase 9 - Required Reflections
+
+| ID | Test Description | Expected Result | Status |
+|---|---|---|---|
+| T76 | Complete component design reflection | Component design and reusability explained | PASS |
+| T77 | Complete state and props reflection | State, props and setState explained | PASS |
+| T78 | Complete scalability reflection | Large application organization explained | PASS |
+| T79 | Complete DOM manipulation reflection | Traditional JavaScript and React compared | PASS |
+| T80 | Complete accessibility reflection | Accessibility and user experience discussed | PASS |
+| T81 | Download reflection responses | All five reflection responses downloaded | PASS |
+
+### Phase 9 Summary
+
+All six Phase 9 checks passed. All five required reflection
+responses were completed and downloaded successfully.
+
+The reflections explain component reusability, state
+management, props, application scalability, React
+reconciliation, accessibility, and user experience.
+
+Examples from the React Produce Explorer application
+were used to demonstrate how these concepts were applied
+during development.
+
+The reflections also identify possible future improvements,
+including a Clear Filters button and accessible announcements
+for changes to the inventory results count.
+
+The downloaded reflection responses are ready for final
+assignment submission.
+
+## Phase 10 - GitHub Pages Deployment
+
+| ID | Test Description | Expected Result | Status |
+|---|---|---|---|
+| T82 | Install gh-pages | Package installed successfully | PASS |
+| T83 | Configure deployment scripts | Homepage and deployment scripts configured | PASS |
+| T84 | Deploy production build | Production build published successfully | PASS |
+| T85 | Open public website | Website loads correctly | PASS |
+| T86 | Verify deployed styling | CSS and assets load correctly | PASS |
+| T87 | Test deployed Counter | Three clicks increase the count from 5 to 8 | PASS |
+| T88 | Test deployed search | APP displays Apple and Pineapple | PASS |
+| T89 | Test deployed combined filtering | APP with Vegetables displays no results | PASS |
+| T90 | Restore complete inventory | Clearing search and selecting All restores 12 items | PASS |
+| T91 | Reload and inspect console | Initial state restored without runtime errors | PASS |
+
+### Phase 10 Summary
+
+All ten deployment checks passed. The application was
+successfully deployed to GitHub Pages using the gh-pages
+package.
+
+The production build is published from the gh-pages
+branch using the root directory.
+
+The live application displays all required components,
+custom styling, and interactive functionality correctly.
+
+Counter interactions, case-insensitive searching, combined
+filtering, empty results, inventory restoration, and state
+reset after reloading were verified on the deployed website.
+
+### Deployment Issue Encountered and Resolved
+
+Problem:
+
+The initial GitHub Pages deployment displayed a blank page
+even though GitHub reported that the website was live.
+
+Root Cause:
+
+The homepage property was missing from package.json.
+Running npm pkg get homepage returned an empty object.
+
+The generated build/index.html file referenced JavaScript
+and CSS assets using root-relative paths such as:
+
+/static/js/main.f12c13ce.js
+
+GitHub Pages hosts this application inside the repository
+subdirectory rather than at the root of the domain.
+Therefore, the generated asset paths were incorrect.
+
+Solution:
+
+The homepage property was configured using the following URL:
+
+https://isaacowusu3461.github.io/Owusu_ReactProduceExplorer/
+
+The deployment scripts were verified, the old production
+build was removed, and the application was rebuilt and
+redeployed using npm run deploy.
+
+The corrected build uses asset paths beginning with:
+
+/Owusu_ReactProduceExplorer/static/
+
+Result:
+
+The live website displayed correctly after redeployment.
+All ten deployment checks passed.
+
+No React component changes were required to resolve
+the deployment issue.
+
+### Deployment Configuration
+
+| Setting | Value |
+|---|---|
+| Hosting platform | GitHub Pages |
+| Deployment package | gh-pages |
+| Source branch | gh-pages |
+| Publishing directory | / (root) |
+| HTTPS | Enabled |
+| Deployment status | Successful |
+
+Live URL:
+https://isaacowusu3461.github.io/Owusu_ReactProduceExplorer/
+
 ## Learning Hub Completion Summary
 
 ### Component Modules
@@ -271,9 +398,20 @@ challenges have now been completed.
 | Filter Logic | Logical AND operator | Completed |
 | Component Hierarchy | App with three direct children and nested List | Completed |
 
+### Required Reflections
+
+| Reflection | Status |
+|---|---|
+| Component Design and Reusability | Completed |
+| State and Props | Completed |
+| Application Scalability | Completed |
+| Traditional DOM Manipulation vs. React | Completed |
+| Accessibility and User Experience | Completed |
+
 - Component modules completed: 5 of 5
 - Interactive challenges completed: 5 of 5
-- Required reflections: Pending
+- Required reflections completed: 5 of 5
+- Reflection responses downloaded: Yes
 
 ## Automated Test Summary
 
@@ -297,11 +435,14 @@ challenges have now been completed.
 | Phase 6 - Integration and Styling | 9 | Completed |
 | Phase 7 - Final Testing | 8 | Completed |
 | Phase 8 - Learning Hub Challenges | 6 | Completed |
-| Total | 75 | Passed |
+| Phase 9 - Required Reflections | 6 | Completed |
+| Phase 10 - GitHub Pages Deployment | 10 | Completed |
+| Total | 91 | Passed |
 
 The verification checks include manual testing, automated
 test suite execution, build verification, repository checks,
-learning hub module completion, and interactive challenges.
+learning hub module completion, interactive challenges,
+reflection completion, and deployment verification.
 
 ## Required Dependency Versions
 
@@ -313,6 +454,9 @@ learning hub module completion, and interactive challenges.
 | Bootstrap | 3.4.1 |
 | React Testing Library | 12.1.5 |
 | React Scripts | 5.0.1 |
+
+The gh-pages package was also installed as a development
+dependency to support GitHub Pages deployment.
 
 ## Component Implementation Summary
 
@@ -326,6 +470,7 @@ learning hub module completion, and interactive challenges.
 | App.css | Provides custom and responsive styling | Completed |
 | App.test.js | Contains 34 automated tests | Completed |
 | index.js | Initializes the React application | Completed |
+| package.json | Manages dependencies and deployment configuration | Completed |
 
 ## Overall Progress
 
@@ -339,11 +484,11 @@ learning hub module completion, and interactive challenges.
 - Phase 8: Learning Hub Challenges - Completed
 - Phase 9: Reflections - Completed
 - Phase 10: GitHub Pages Deployment - Completed
-- Phase 11: Final Submission - Completed
+- Phase 11: Final Submission - Pending
 
 ## Current Test Summary
 
-- Total verification checks passed: 75
+- Total verification checks passed: 91
 - Automated test suites passed: 1
 - Automated tests passed: 34
 - Automated tests failed: 0
@@ -351,13 +496,17 @@ learning hub module completion, and interactive challenges.
 - Required component files implemented: 5 of 5
 - Learning hub modules completed: 5 of 5
 - Learning hub challenges completed: 5 of 5
+- Required reflections completed: 5 of 5
+- Reflection responses downloaded: Yes
 - Desktop responsive testing: Passed
 - Tablet responsive testing: Passed
 - Mobile responsive testing: Passed
 - Keyboard accessibility testing: Passed
 - Production build: Successful
 - Production environment testing: Passed
+- GitHub Pages deployment: Successful
+- Live website verification: Passed
+- Deployment checks passed: 10 of 10
 - Known functional issues: None identified
 - Known dependency warnings: Legacy React Bootstrap lifecycle warnings
-
 

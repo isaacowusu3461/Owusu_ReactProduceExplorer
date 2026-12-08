@@ -1,70 +1,236 @@
-# Getting Started with Create React App
+# React Produce Explorer
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+## Student Information
 
-## Available Scripts
+- Name: Isaac Owusu
+- Course: CSC 6370 - Web Programming
+- Assignment: CW-06 JavaScript - React
+- Date: December 7, 2026
 
-In the project directory, you can run:
+## Project Overview
 
-### `npm start`
+React Produce Explorer is an interactive web application
+developed using React class components.
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+The application demonstrates JSX, component reusability,
+state management, event handling, props, list rendering,
+component composition, and combined filtering.
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+Users can interact with a counter, browse a produce
+inventory, search for produce by name, and filter items
+by category.
 
-### `npm test`
+## Live Application
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+https://isaacowusu3461.github.io/Owusu_ReactProduceExplorer/
 
-### `npm run build`
+## GitHub Repository
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+https://github.com/isaacowusu3461/Owusu_ReactProduceExplorer
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+## Features
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+- Reusable HelloWorld component
+- Interactive counter starting at 5
+- Counter increment using functional setState
+- Inventory containing 12 produce items
+- Six fruits and six vegetables
+- Case-insensitive substring searching
+- Fruit, Vegetables, and All category options
+- Combined search and category filtering
+- Dynamic inventory results count
+- Empty-results feedback
+- Responsive layout
+- Keyboard-accessible controls
+- Custom CSS styling
 
-### `npm run eject`
+## Technologies Used
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+- React 16.14.0
+- React DOM 16.14.0
+- React Bootstrap 0.32.4
+- Bootstrap 3.4.1
+- JavaScript
+- JSX
+- HTML
+- CSS
+- Create React App
+- React Testing Library 12.1.5
+- Git and GitHub
+- GitHub Pages
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+## Project Structure
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+    react-produce-explorer/
+    |
+    |-- public/
+    |
+    |-- src/
+    |   |-- App.js
+    |   |-- App.css
+    |   |-- App.test.js
+    |   |-- HelloWorld.jsx
+    |   |-- Counter.jsx
+    |   |-- List.jsx
+    |   |-- FilteredList.jsx
+    |   |-- index.js
+    |   |-- setupTests.js
+    |
+    |-- package.json
+    |-- package-lock.json
+    |-- README.md
+    |-- TEST_LOG.md
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+## Component Descriptions
 
-## Learn More
+### HelloWorld
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+Displays the Hello World! heading using a reusable
+React class component.
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+### Counter
 
-### Code Splitting
+Manages the current count using React state.
+The counter starts at 5 and increases by one each
+time the Increment button is clicked.
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+Functional setState updates are used because the
+new count depends on the previous count.
 
-### Analyzing the Bundle Size
+### List
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+Receives produce items through props and displays
+them using the map() method.
 
-### Making a Progressive Web App
+Unique produce names are used as stable keys.
+The component also displays an appropriate message
+when no matching items are available.
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+### FilteredList
 
-### Advanced Configuration
+Manages the search text and selected produce
+category using React state.
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
+The component performs case-insensitive substring
+matching and category filtering.
 
-### Deployment
+Both filtering conditions must be satisfied before
+an item is displayed.
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
+The All option bypasses the category condition
+without removing the search condition.
 
-### `npm run build` fails to minify
+Matching produce items are passed to List through
+props.
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+### App
+
+Acts as the root component and provides the
+original produce inventory.
+
+App integrates HelloWorld, Counter, and FilteredList.
+FilteredList renders List as its child component.
+
+## Component Hierarchy
+
+    App
+    |-- HelloWorld
+    |-- Counter
+    |-- FilteredList
+        |-- List
+
+## Installation and Setup
+
+Clone the repository:
+
+    git clone https://github.com/isaacowusu3461/Owusu_ReactProduceExplorer.git
+
+Navigate to the project directory:
+
+    cd Owusu_ReactProduceExplorer
+
+Install the dependencies:
+
+    npm ci
+
+Start the development server:
+
+    npm start
+
+Open the application in a browser:
+
+    http://localhost:3000
+
+## Running Automated Tests
+
+Run the complete automated test suite:
+
+    npm test -- --watchAll=false
+
+The application contains 34 automated tests covering
+component rendering, state updates, props, list
+rendering, and combined filtering.
+
+Final automated test results:
+
+- Test suites passed: 1
+- Tests passed: 34
+- Tests failed: 0
+
+## Production Build
+
+Generate the production build:
+
+    npm run build
+
+The compiled application is generated inside the
+build directory.
+
+## Deployment
+
+The application is deployed using GitHub Pages.
+
+The homepage property in package.json specifies
+the correct GitHub Pages project URL.
+
+To deploy an updated version:
+
+    npm run deploy
+
+The production build is published to the gh-pages
+branch.
+
+## Testing Summary
+
+A total of 91 verification checks were completed
+successfully across ten development, testing,
+learning hub, reflection, and deployment phases.
+
+Testing included:
+
+- Component rendering
+- Counter state management
+- Props and list rendering
+- Case-insensitive searching
+- Category filtering
+- Combined filtering
+- Empty-results handling
+- Responsive layouts
+- Keyboard accessibility
+- Production build verification
+- GitHub Pages deployment
+- Live application functionality
+
+Detailed test results are available in TEST_LOG.md.
+
+## Learning Hub Activities
+
+- Component modules completed: 5 of 5
+- Interactive challenges completed: 5 of 5
+- Required reflections completed: 5 of 5
+
+The reflection responses were downloaded separately
+for assignment submission.
+
+
+
